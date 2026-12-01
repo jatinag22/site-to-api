@@ -50,6 +50,6 @@ catalogs:
     jiti: ^2.7.0
     oxc-parser: 0.156.0
     pathe: ^2.0.3
-    playwright: ^1.64.1
+    playwright: ^1.65.1
     yaml: ^2.9.1
     zod: ^4.6.7
