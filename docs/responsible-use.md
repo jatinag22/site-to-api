@@ -13,8 +13,9 @@ with a service you use. It is not a tool for getting around a site's rules.
 ## What the tool will not do
 
 - Defeat or emulate bot protection, captchas, rate limits or access controls. Bot-protection
-  steps are recorded as "needs a real browser" (decision 0008).
-- Hide that the browser is automated.
+  steps are recorded as "needs a real browser" (decision 0008). A headful capture presents as
+  a normal Chrome (`navigator.webdriver` false) because a person drives it, or a script repeats
+  what they do (decision 0067); that is not a stealth plugin, and nothing else is changed.
 - Replay requests that can change data (POST, PUT, PATCH, DELETE, GraphQL mutations and GraphQL
   operations of unknown type) unless you pass `--unsafe-methods` to `probe`. GraphQL
   subscriptions are never replayed.

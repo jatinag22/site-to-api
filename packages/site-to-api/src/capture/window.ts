@@ -20,6 +20,25 @@ const NO_BACKGROUNDING = [
   '--disable-renderer-backgrounding',
 ]
 
+/** Chrome's own switch that sets `navigator.webdriver` and shows the "controlled by automated test software" bar. */
+const AUTOMATION_SWITCH = '--enable-automation'
+/** Keeps `navigator.webdriver` false, which the debugging connection would otherwise set. */
+const NOT_AUTOMATION_CONTROLLED = '--disable-blink-features=AutomationControlled'
+
+/**
+ * Launch options for a headful capture: the browser presents as a normal Chrome, with no
+ * automation switch and `navigator.webdriver` false. A person drives it, or a capture script
+ * repeats what a person does (decision 0067). A headless browser keeps Playwright's defaults.
+ */
+export function automationOptions(browser: BrowserConfig): { args: string[], ignoreDefaultArgs: string[] } {
+  return browser.headless
+    ? { args: [], ignoreDefaultArgs: [] }
+    : {
+        args: [NOT_AUTOMATION_CONTROLLED],
+        ignoreDefaultArgs: [AUTOMATION_SWITCH],
+      }
+}
+
 /** Whether windows are minimized: only a headful browser has windows to minimize. */
 export function minimizes(browser: BrowserConfig): boolean {
   return browser.minimized && !browser.headless

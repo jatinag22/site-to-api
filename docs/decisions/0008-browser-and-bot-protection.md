@@ -11,7 +11,7 @@ vendor update, and invites takedowns.
 ## Decision
 - Capture uses a real Chrome (Playwright, headful by default). No stealth plugins, no fingerprint
   patching. `--disable-blink-features=AutomationControlled` is not used either; the tool presents
-  as automated Chrome.
+  as automated Chrome. (Superseded by 0067: headful captures present as a normal Chrome.)
 - Bot-protection traffic is captured, classified `bot-protection`, and appears in flows as a
   browser-only step with the vendor and the cookies it sets. It never becomes a client method.
 - The runtime offers a browser-backed session hook: a real browser loads the page, its cookies are
