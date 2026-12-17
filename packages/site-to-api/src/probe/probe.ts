@@ -263,6 +263,12 @@ interface SendResult {
   full: boolean
 }
 
+/**
+ * TLS codes for a certificate whose chain Node cannot complete. Browsers fetch a missing
+ * intermediate themselves (AIA), so the site works in Chrome and fails here.
+ */
+const INCOMPLETE_CHAIN_CODES = new Set(['UNABLE_TO_VERIFY_LEAF_SIGNATURE', 'UNABLE_TO_GET_ISSUER_CERT_LOCALLY'])
+
 /** A short, actionable reason for a network failure, e.g. `ECONNREFUSED` or `timed out`. */
 function failureReason(error: unknown): string {
   if (error instanceof Error) {
@@ -270,9 +276,11 @@ function failureReason(error: unknown): string {
       return 'timed out'
     const cause: unknown = error.cause
     if (cause instanceof Error) {
-      return 'code' in cause && typeof cause.code === 'string'
-        ? cause.code
-        : cause.message
+      if (!('code' in cause) || typeof cause.code !== 'string')
+        return cause.message
+      return INCOMPLETE_CHAIN_CODES.has(cause.code)
+        ? `${cause.code}: the site sends its certificate without the intermediate; browsers fill it in, Node does not. Set NODE_EXTRA_CA_CERTS to the intermediate certificate (PEM)`
+        : cause.code
     }
     return error.message
   }
