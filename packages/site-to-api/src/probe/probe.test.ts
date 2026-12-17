@@ -650,6 +650,24 @@ describe('probeOperations: failures and data-changing requests', () => {
     expect(report.operations[0]?.note).not.toContain('expired')
   })
 
+  it('explains a certificate sent without its intermediate, which browsers complete and Node does not', async () => {
+    const tls = Object.assign(new Error('unable to verify the first certificate'), { code: 'UNABLE_TO_VERIFY_LEAF_SIGNATURE' })
+    const report = await probeOperations({
+      toolVersion: 'test',
+      config,
+      fetch: async () => {
+        throw new TypeError('fetch failed', { cause: tls })
+      },
+      operations: [
+        op('getAis', 'GET', '/api/x', {
+          url: 'https://portal.test/api/x',
+          responseBody: jsonBody({ a: 1 }),
+        }),
+      ],
+    })
+    expect(report.operations[0]?.note).toMatch(/UNABLE_TO_VERIFY_LEAF_SIGNATURE: the site sends its certificate without the intermediate.*NODE_EXTRA_CA_CERTS/)
+  })
+
   it('sends an allowed POST exactly once: never bare, never during minimization', async () => {
     const before = requests
     const report = await probeOperations({

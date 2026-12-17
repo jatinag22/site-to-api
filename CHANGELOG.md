@@ -3,6 +3,14 @@
 All user-visible changes to `site-to-api` and `site-to-api-runtime`, which share one version.
 Versioning follows [docs/release-policy.md](docs/release-policy.md).
 
+## Unreleased
+
+### Fixed
+
+- **`probe` explains an incomplete certificate chain.** A site that sends its certificate without
+  the intermediate works in Chrome but fails in Node with `UNABLE_TO_VERIFY_LEAF_SIGNATURE`;
+  `probe` and `check` now say that and point to `NODE_EXTRA_CA_CERTS`.
+
 ## 0.1.5 (2026-12-17)
 
 ### Changed

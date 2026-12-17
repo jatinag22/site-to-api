@@ -58,6 +58,10 @@ likely to meet; this page has all of them.
   attempt; an app using the generated client in Node sets this itself, with
   `net.setDefaultAutoSelectFamilyAttemptTimeout(1000)` or
   `--network-family-autoselection-attempt-timeout=1000`.
+- A site that sends its certificate without the intermediate works in browsers, which fetch the
+  missing certificate themselves, but Node's `fetch` fails with `UNABLE_TO_VERIFY_LEAF_SIGNATURE`
+  ("unable to verify the first certificate"). `probe` and `check` say so; `probe`, `check` and an
+  app using the generated client in Node need the intermediate in `NODE_EXTRA_CA_CERTS`.
 
 ## Testing
 
