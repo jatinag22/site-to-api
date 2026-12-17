@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ConfigSchema } from '../config/schema'
-import { launchArgs, minimizes } from './window'
+import { automationOptions, launchArgs, minimizes } from './window'
 
 function browser(overrides: Record<string, unknown>) {
   return ConfigSchema.parse({
@@ -42,5 +42,20 @@ describe('muted audio', () => {
   it('leaves the sound on when capture.browser.muteAudio is false', () => {
     expect(launchArgs(browser({ muteAudio: false }))).not.toContain('--mute-audio')
     expect(launchArgs(browser({ muteAudio: false, minimized: true }))).not.toContain('--mute-audio')
+  })
+})
+
+describe('automation switches (decision 0067)', () => {
+  it('presents a headful capture, by hand or by script, as a normal Chrome', () => {
+    const normal = {
+      args: ['--disable-blink-features=AutomationControlled'],
+      ignoreDefaultArgs: ['--enable-automation'],
+    }
+    expect(automationOptions(browser({}))).toEqual(normal)
+    expect(automationOptions(browser({ minimized: true }))).toEqual(normal)
+  })
+
+  it('keeps Playwright\'s defaults for a headless browser', () => {
+    expect(automationOptions(browser({ headless: true }))).toEqual({ args: [], ignoreDefaultArgs: [] })
   })
 })

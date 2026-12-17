@@ -46,7 +46,8 @@ npx site-to-api capture https://example.com --script capture.ts --minimized
 ```
 
 - `--minimized` keeps a normal browser whose windows stay minimized, so a scripted capture does not
-  take over the screen. Sites see an ordinary browser.
+  take over the screen. Sites see an ordinary browser: headful captures, by hand or scripted,
+  run without Chrome's automation flags, so `navigator.webdriver` is false (decision 0067).
 - `--headless` runs without a window. Sites with bot protection usually block it; prefer
   `--minimized`.
 - A failing script, or Ctrl+C during one, still saves the session, marked incomplete, and exits 1.

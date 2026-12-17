@@ -31,7 +31,7 @@ import { createStopper, DEFAULT_TIMEOUTS, saveSession, SessionEnd, waitBounded, 
 import { ScriptCollector } from './scripts'
 import { EventStreamRecorder } from './streams'
 import { noTrafficWarning } from './warnings'
-import { launchArgs, minimizes, minimizeWindow } from './window'
+import { automationOptions, launchArgs, minimizes, minimizeWindow } from './window'
 
 /** Options for {@link runCapture}. */
 export interface RunCaptureOptions {
@@ -123,6 +123,7 @@ async function launchContext(browser: BrowserConfig, cwd: string, harPath: strin
 }
 
 async function launchOnce(browser: BrowserConfig, cwd: string, harPath: string, sandbox: boolean): Promise<BrowserContext> {
+  const automation = automationOptions(browser)
   const optional = {
     ...(browser.channel === null
       ? {}
@@ -145,7 +146,11 @@ async function launchOnce(browser: BrowserConfig, cwd: string, harPath: string, 
     headless: browser.headless,
     // Playwright passes --no-sandbox unless this is set; Chrome then shows a warning bar too.
     chromiumSandbox: sandbox,
-    args: launchArgs(browser),
+    args: [
+      ...launchArgs(browser),
+      ...automation.args,
+    ],
+    ignoreDefaultArgs: automation.ignoreDefaultArgs,
     // SIGINT and SIGTERM end the session through createStopper, which closes the context and so
     // flushes the HAR; Playwright closing the browser itself would lose it.
     handleSIGINT: false,

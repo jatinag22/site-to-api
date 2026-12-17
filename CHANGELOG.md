@@ -3,6 +3,14 @@
 All user-visible changes to `site-to-api` and `site-to-api-runtime`, which share one version.
 Versioning follows [docs/release-policy.md](docs/release-policy.md).
 
+## Unreleased
+
+### Changed
+
+- **Captures present as a normal Chrome.** A capture with a window, by hand or with `--script`,
+  no longer starts Chrome with its automation flags, so sites see `navigator.webdriver` false as
+  in your own Chrome instead of treating you as a bot. `--headless` is unchanged (decision 0067).
+
 ## 0.1.4 (2026-11-05)
 
 ### Fixed
